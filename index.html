@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3 Estates Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso: #1A0F0A;
+    --cream: #FDFBF7;
+    --forest: #283618;
+    --forest-light: #3a4f24;
+    --gold: #C9A84C;
+    --gold-light: #e8c97a;
+    --muted: #8a7560;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--espresso);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 64px;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.28em;
+    color: var(--cream);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: var(--cream); opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+    padding: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  nav button:hover { opacity: 1; color: var(--gold); }
+  nav button.active { opacity: 1; color: var(--gold); }
+  nav button.disabled {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ── VIEWS ── */
+  .view {
+    position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+  .view.active { display: flex; }
+  .view.visible { opacity: 1; }
+
+  /* ── VIEW 1: THE GATE ── */
+  #view-home {
+    flex-direction: row;
+    position: relative;
+  }
+
+  .home-left {
+    flex: 1.1;
+    background: var(--espresso);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .estate-img-placeholder {
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(160deg, rgba(26,15,10,0.0) 30%, rgba(26,15,10,0.7) 100%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px,
+        transparent 1px, transparent 12px
+      ),
+      radial-gradient(ellipse at 30% 60%, #3b2010 0%, #1A0F0A 70%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .estate-img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .coffee-icon-wrap {
+    position: absolute;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+
+  .estate-label {
+    position: absolute; bottom: 36px; right: 36px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: rgba(253,251,247,0.35);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Decorative rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .ring-1 { width: 280px; height: 280px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .ring-2 { width: 420px; height: 420px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .ring-3 { width: 560px; height: 560px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  .coffee-cup-svg { opacity: 0.55; }
+
+  .home-right {
+    flex: 1;
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 64px;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .home-h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    line-height: 1.05;
+    color: var(--espresso);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .home-h1 span { color: var(--forest); }
+
+  .home-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 360px;
+  }
+
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: none;
+    padding: 18px 36px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    z-index: 0;
+  }
+  .cta-btn:hover::after { transform: translateX(0); }
+  .cta-btn:hover { color: var(--espresso); box-shadow: 0 8px 32px rgba(40,54,24,0.25); }
+  .cta-btn span, .cta-btn svg { position: relative; z-index: 1; }
+
+  .corner-deco {
+    position: absolute; bottom: 40px; right: 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 6rem;
+    line-height: 1;
+    color: rgba(26,15,10,0.04);
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .track-celebration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 5;
+  }
+
+  .track-celebration.active {
+    opacity: 1;
+  }
+
+  /* ── VIEW 2: THE ALLOCATION ── */
+  #view-order {
+    flex-direction: row;
+  }
+
+  .order-left {
+    flex: 1;
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 64px;
+    position: relative;
+  }
+
+  .form-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .form-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: var(--espresso);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .form-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 44px;
+  }
+
+  .field-group { margin-bottom: 28px; }
+
+  .field-label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .field-input {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid rgba(26,15,10,0.2);
+    padding: 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--espresso);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-input::placeholder { color: rgba(26,15,10,0.3); font-style: italic; }
+  .field-input:focus { border-color: var(--forest); }
+
+  .submit-btn {
+    margin-top: 16px;
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: none;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .submit-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--forest);
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    z-index: 0;
+  }
+  .submit-btn:hover::after { transform: translateX(0); }
+  .submit-btn span, .submit-btn svg { position: relative; z-index: 1; }
+
+  .back-link {
+    margin-top: 20px;
+    background: none; border: none;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+    text-align: left;
+    padding: 0;
+  }
+  .back-link:hover { color: var(--espresso); }
+
+  .order-right {
+    flex: 1;
+    background: var(--espresso);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(201,168,76,0.03) 0px,
+      rgba(201,168,76,0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  }
+
+  .smarter-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+
+  .smarter-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.9rem;
+    color: var(--cream);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 36px;
+    position: relative; z-index: 1;
+  }
+
+  .smarter-item {
+    display: flex; gap: 20px;
+    margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+
+  .smarter-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+
+  .smarter-item-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .smarter-item-body {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    color: rgba(253,251,247,0.6);
+    line-height: 1.7;
+  }
+
+  .quote-deco {
+    position: absolute; bottom: 40px; right: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    line-height: 1;
+    color: rgba(201,168,76,0.05);
+    user-select: none;
+  }
+
+  /* ── VIEW 3: THE TRACKER ── */
+  #view-success {
+    flex-direction: row;
+  }
+
+  .tracker-left {
+    flex: 0.85;
+    background: var(--espresso);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tracker-left::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(253,251,247,0.02) 0px,
+      rgba(253,251,247,0.02) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  }
+
+  .tracker-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+    position: relative; z-index: 1;
+  }
+
+  .batch-id {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    margin-bottom: 44px;
+    position: relative; z-index: 1;
+  }
+  .batch-id small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(253,251,247,0.4);
+    margin-bottom: 6px;
+  }
+
+  .tracker-steps {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative; z-index: 1;
+  }
+
+  .tracker-step {
+    display: flex; gap: 20px;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .step-spine {
+    display: flex; flex-direction: column; align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(253,251,247,0.2);
+    background: transparent;
+    transition: all 0.4s;
+    flex-shrink: 0;
+  }
+  .step-dot.done {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+  }
+  .step-dot.active {
+    background: transparent;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(201,168,76,0.2); }
+    50% { box-shadow: 0 0 0 8px rgba(201,168,76,0.05); }
+  }
+
+  .step-line {
+    width: 1px; flex: 1; min-height: 32px;
+    background: rgba(253,251,247,0.12);
+    margin: 4px 0;
+  }
+  .step-line.done { background: rgba(201,168,76,0.4); }
+
+  .step-content { padding-bottom: 32px; flex: 1; }
+  .step-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(253,251,247,0.4);
+    margin-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .step-name.done { color: var(--gold); }
+  .step-name.active { color: var(--cream); }
+
+  .step-desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    color: rgba(253,251,247,0.3);
+  }
+  .step-desc.active { color: rgba(253,251,247,0.5); }
+
+  .tracker-right {
+    flex: 1;
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 64px;
+    position: relative;
+  }
+
+  .hurray-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+
+  .hurray-h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--espresso);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .hurray-lead {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--forest);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 380px;
+  }
+
+  .impact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .impact-card {
+    border: 1px solid rgba(26,15,10,0.1);
+    padding: 20px;
+    position: relative;
+  }
+  .impact-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--forest);
+  }
+
+  .impact-num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .impact-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .restart-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: none;
+    border: 1.5px solid var(--espresso);
+    color: var(--espresso);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .restart-btn:hover { background: var(--espresso); color: var(--cream); }
+
+  .tracker-deco {
+    position: absolute; top: 40px; right: 40px;
+    opacity: 0.05;
+  }
+
+  /* ── VIEW 4: COMING SOON ── */
+  #view-coming-soon {
+    flex-direction: row;
+  }
+
+  .coming-left {
+    flex: 1;
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 64px;
+    position: relative;
+  }
+
+  .coming-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 100%;
+  }
+
+  .coming-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .coming-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .coming-h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    line-height: 1.05;
+    color: var(--espresso);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  .coming-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 360px;
+  }
+
+  .coming-contact {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--espresso);
+    margin-top: 22px;
+  }
+
+  .coming-contact-email {
+    text-decoration: underline;
+  }
+
+  .coming-btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: none;
+    padding: 18px 36px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .coming-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    z-index: 0;
+  }
+  .coming-btn:hover::after { transform: translateX(0); }
+  .coming-btn:hover { color: var(--espresso); box-shadow: 0 8px 32px rgba(40,54,24,0.25); }
+  .coming-btn span, .coming-btn svg { position: relative; z-index: 1; }
+
+  .coming-right {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--espresso);
+  }
+
+  .coming-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.12);
+  }
+
+  .coming-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    color: var(--cream);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 36px;
+    position: relative; z-index: 1;
+  }
+
+  .coming-message {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(253,251,247,0.7);
+    line-height: 1.7;
+    position: relative; z-index: 1;
+  }
+
+  .coming-deco {
+    position: absolute; bottom: 40px; right: 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 8rem;
+    line-height: 1;
+    color: rgba(201,168,76,0.04);
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    3 ESTATES
+  </div>
+  <nav>
+    <button class="active" onclick="showView('home')" title="Home" aria-label="Home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </button>
+    <button class="disabled" title="Order (temporarily disabled)" aria-label="Order">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+    </button>
+    <button title="Profile" aria-label="Profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+    <button title="Notifications" aria-label="Notifications">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ── VIEW 1: THE GATE ── -->
+<div id="view-home" class="view active">
+
+  <div class="home-left">
+    <div class="estate-img-placeholder">
+      <img src="coffeehomepage.png" alt="coffee plant" />
+    </div>
+  </div>
+
+  <div class="home-right">
+    <div class="eyebrow">Single-Origin · Estate Grade</div>
+    <h1 class="home-h1">Your Coffee.<br/><span>Your Rights.</span></h1>
+    <div class="divider"></div>
+    <p class="home-sub">Native, fresh and first grade coffee — sourced with care, roasted to order, delivered with purpose.</p>
+    <button class="cta-btn" onclick="showView('coming-soon')">
+      <span>Secure Your Allocation</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </button>
+    <button class="cta-btn" onclick="showView('coming-soon')" style="margin-top:18px;">
+      <span>Track your batch</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </button>
+    <div class="corner-deco">3E</div>
+  </div>
+
+  <div class="estate-label">Estate-grown · Single-origin cherries</div>
+
+</div>
+
+<!-- ── VIEW 2: THE ALLOCATION ── -->
+<div id="view-order" class="view">
+
+  <div class="order-left">
+    <div class="form-eyebrow">Allocation Request</div>
+    <h2 class="form-title">Reserve<br/>Your Batch</h2>
+    <p class="form-subtitle">We deliver to you directly. No middlemen.</p>
+
+    <div class="field-group">
+      <label class="field-label" for="Address">Address</label>
+      <input class="field-input" id="Address" type="text" placeholder="e.g. Green Valley Residences" autocomplete="off"/>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="phone">Phone Number</label>
+      <input class="field-input" id="phone" type="tel" placeholder="+91 98765 43210" autocomplete="off"/>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="batch-size">Batch Order Size (kg)</label>
+      <input class="field-input" id="batch-size" type="number" min="0.25" step="0.25" placeholder="e.g. 1.0" autocomplete="off"/>
+    </div>
+
+    <button class="submit-btn" onclick="showView('success')">
+      <span>Confirm Allocation</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </button>
+    <button class="back-link" onclick="showView('home')">← Return to the gate</button>
+  </div>
+
+  <div class="order-right">
+    <h2 class="smarter-title">The Betrayal<br/>Ends.</h2>
+
+    <div class="smarter-item">
+      <div class="smarter-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="smarter-item-title">What You Were Sold</div>
+        <p class="smarter-item-body">For decades, export-grade Indian coffee left the country while third-grade leftovers were rebranded and sold back to you as "premium." Your own land's finest — out of reach.</p>
+      </div>
+    </div>
+
+    <div class="smarter-item">
+      <div class="smarter-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="smarter-item-title">Roasted Only After You Order</div>
+        <p class="smarter-item-body">We don't roast until your order is confirmed. Every batch is small, intentional, and dispatched within 48 hours — so the flavour in your cup is never a compromise.</p>
+      </div>
+    </div>
+
+    <div class="smarter-item" style="margin-bottom:0">
+      <div class="smarter-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="smarter-item-title">First Grade Only</div>
+        <p class="smarter-item-body">Estate-curated, single-origin. Every lot is tested and traceable back to a named farm and harvest season.</p>
+      </div>
+    </div>
+
+    <div class="quote-deco">"</div>
+  </div>
+
+</div>
+
+<!-- ── VIEW 3: THE TRACKER ── -->
+<div id="view-success" class="view">
+
+  <div class="tracker-left">
+    <div class="tracker-eyebrow">Batch Tracker</div>
+    <div class="batch-id">
+      <small>Your Order ID</small>
+      #3E-2406-BLR
+    </div>
+
+    <div class="tracker-steps">
+
+      <div class="tracker-step">
+        <div class="step-spine">
+          <div class="step-dot done"></div>
+          <div class="step-line done"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name done">Allocation Confirmed</div>
+          <div class="step-desc">Your lot has been reserved</div>
+        </div>
+      </div>
+
+      <div class="tracker-step">
+        <div class="step-spine">
+          <div class="step-dot done"></div>
+          <div class="step-line done"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name done">Roast Complete</div>
+          <div class="step-desc">Medium-dark, single-origin profile</div>
+        </div>
+      </div>
+
+      <div class="tracker-step">
+        <div class="step-spine">
+          <div class="step-dot active"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name active">Degassing</div>
+          <div class="step-desc active">Resting 24–48 hrs for peak flavour</div>
+        </div>
+      </div>
+
+      <div class="tracker-step">
+        <div class="step-spine">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Quality Check</div>
+          <div class="step-desc">Cupping &amp; grading</div>
+        </div>
+      </div>
+
+      <div class="tracker-step">
+        <div class="step-spine">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Gate Delivery</div>
+          <div class="step-desc">To your society lobby</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tracker-right">
+    <div class="track-celebration" id="track-celebration">
+      <video
+        id="track-celebration-video"
+        src="congratulations.webm"
+        autoplay
+        muted
+        playsinline
+        style="width: 100%; height: 100%; object-fit: cover; border-radius: 0;">
+      </video>
+    </div>
+
+    <div class="hurray-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      Hurray — You're In!
+    </div>
+
+    <h2 class="hurray-h2">Smarter Choice<br/><span style="color:var(--forest);font-size:0.7em;letter-spacing:0.02em">Supporting Localites</span></h2>
+
+    <p class="hurray-lead">
+      Your order keeps homegrown coffee in Indian hands. No export floors. No rebranded rejects. Just first-grade beans from Indian estates, roasted for you and delivered straight to your gate.
+    </p>
+
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-num">1st</div>
+        <div class="impact-label">Grade only — never export rejects</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">48h</div>
+        <div class="impact-label">From roast to your door</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">100%</div>
+        <div class="impact-label">Indian estate-grown, traceable lot</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">0</div>
+        <div class="impact-label">Pre-roasted stock. Ever.</div>
+      </div>
+    </div>
+
+    <button class="restart-btn" onclick="showView('home')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.55"/>
+      </svg>
+      Return to Estate
+    </button>
+
+    <div class="tracker-deco">
+      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="98" stroke="#283618" stroke-width="1"/>
+        <circle cx="100" cy="100" r="70" stroke="#283618" stroke-width="1"/>
+        <circle cx="100" cy="100" r="42" stroke="#283618" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── VIEW 4: COMING SOON ── -->
+<div id="view-coming-soon" class="view">
+
+  <div class="coming-left">
+    <div class="coming-eyebrow">Coming Soon</div>
+    <h1 class="coming-h1">Something<br/><span>Amazing</span></h1>
+    <p class="coming-sub">We're working on something special. Stay tuned for updates on our latest offerings.</p>
+    <button class="coming-btn" onclick="showView('home')">
+      <span>Back to Home</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+    </button>
+    <p class="coming-contact"><br/><br/><br/>For more details contact <strong class="coming-contact-email">vaishnavi.msn.exec@gmail.com</strong></p>
+  </div>
+
+  <div class="coming-right">
+    <img class="coming-image" src="assets/coffee%20brew.jpg" alt="Coffee brew" />
+  </div>
+
+</div>
+
+<script>
+  const views = ['home', 'order', 'success', 'coming-soon'];
+  const navBtns = document.querySelectorAll('nav button');
+  const trackCelebration = document.getElementById('track-celebration');
+  const trackCelebrationVideo = document.getElementById('track-celebration-video');
+  let trackCelebrationTimeout;
+
+  function showView(id) {
+    // fade out current
+    document.querySelectorAll('.view.active').forEach(v => {
+      v.classList.remove('visible');
+      setTimeout(() => v.classList.remove('active'), 500);
+    });
+
+    // update nav
+    navBtns.forEach((btn, i) => {
+      btn.classList.toggle('active', ['home','order'].includes(id) && i === (id === 'home' ? 0 : 1));
+    });
+
+    // handle tracker celebration
+    if (trackCelebration && trackCelebrationVideo) {
+      trackCelebration.classList.remove('active');
+      if (trackCelebrationTimeout) {
+        clearTimeout(trackCelebrationTimeout);
+        trackCelebrationTimeout = null;
+      }
+      if (id === 'success') {
+        trackCelebration.classList.add('active');
+        trackCelebrationVideo.currentTime = 0;
+        trackCelebrationVideo.play();
+        trackCelebrationTimeout = setTimeout(() => {
+          trackCelebration.classList.remove('active');
+          trackCelebrationVideo.pause();
+        }, 5000);
+      }
+    }
+
+    // fade in new
+    setTimeout(() => {
+      const next = document.getElementById('view-' + id);
+      next.classList.add('active');
+      requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('visible')));
+    }, id === 'home' ? 200 : 50);
+  }
+
+  // init: show home with fade-in
+  setTimeout(() => {
+    document.getElementById('view-home').classList.add('visible');
+  }, 80);
+</script>
+</body>
+</html>
