@@ -43,9 +43,13 @@
     letter-spacing: 0.28em;
     color: var(--cream);
     text-transform: uppercase;
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 12px;
   }
-  .logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .logo-img {
+    width: 42px;
+    height: auto;
+    display: inline-block;
+  }
 
   nav { display: flex; align-items: center; gap: 28px; }
   nav button {
@@ -810,8 +814,8 @@
 <!-- ── HEADER ── -->
 <header>
   <div class="logo">
-    <span class="logo-dot"></span>
-    3 ESTATES
+    <img class="logo-img" src="assets/logo.png" alt="3 Estates logo" />
+    3 ESTATES COFFEE
   </div>
   <nav>
     <button class="active" onclick="showView('home')" title="Home" aria-label="Home">
